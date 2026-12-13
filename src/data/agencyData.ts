@@ -17,7 +17,7 @@ export interface ServicePillar {
 
 export interface DigitalProduct {
   id: string;
-  category: 'boost' | 'pro' | 'business';
+  category: 'boost' | 'starter' | 'pro' | 'business';
   name: { ar: string; fr: string };
   tagline: { ar: string; fr: string };
   description: { ar: string; fr: string };
@@ -300,6 +300,44 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     },
     techStack: ['Site Web / App', 'Social Media', 'Vidéo Réel'],
     image: '/images/pack-boost.jpg',
+    deliveryTime: { ar: 'تنفيذ سريع', fr: 'Lancement rapide' },
+  },
+  {
+    id: 'pack-starter',
+    category: 'starter',
+    name: {
+      ar: 'Pack Starter — باقة البداية وتأكيد الطلبات',
+      fr: 'Pack Starter — Lancement & Confirmation',
+    },
+    tagline: {
+      ar: 'موقع إلكتروني / تطبيق ويب + سوشيال ميديا + لوحة تأكيد الطلبات',
+      fr: 'Site web / site app + Facebook, TikTok, Instagram + Tableau de confirmation',
+    },
+    description: {
+      ar: 'باقة عملية تجمع بين تصميم موقع إلكتروني أو تطبيق ويب، إدارة صفحات Facebook و TikTok و Instagram، ولوحة تأكيد الطلبات لمتابعة مبيعاتك بسهولة.',
+      fr: 'Pack pratique combinant Site web / site app, gestion Facebook, TikTok & Instagram et tableau de confirmation des commandes.',
+    },
+    price: 1400,
+    priceRange: { ar: '1,400 د.م.', fr: '1 400 DH' },
+    badge: { ar: 'Pack Starter', fr: 'Pack Starter' },
+    rating: 4.9,
+    salesCount: 78,
+    features: {
+      ar: [
+        'Site web / site app احترافي متجاوب',
+        'إدارة حسابات Facebook • TikTok • Instagram',
+        'لوحة تأكيد الطلبات وتنظيم المبيعات',
+        'دعم ومواكبة مباشرة عبر واتساب 0604813339',
+      ],
+      fr: [
+        'Site web / site app responsive',
+        'Gestion Facebook • TikTok • Instagram',
+        'Tableau de confirmation des commandes',
+        'Accompagnement direct WhatsApp +212 604-813339',
+      ],
+    },
+    techStack: ['Site Web / App', 'Social Media', 'لوحة التأكيد'],
+    image: '/images/pack-starter.jpg',
     deliveryTime: { ar: 'تنفيذ سريع', fr: 'Lancement rapide' },
   },
   {

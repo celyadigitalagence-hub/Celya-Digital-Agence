@@ -48,7 +48,7 @@ export function getSupabaseClient(): SupabaseClient | null {
 
 interface SupabaseProductRow {
   id: string;
-  category: 'boost' | 'pro' | 'business';
+  category: 'boost' | 'starter' | 'pro' | 'business';
   name_ar: string;
   name_fr: string;
   tagline_ar: string;

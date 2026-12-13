@@ -17,7 +17,7 @@ interface DigitalStoreSectionProps {
   onOpenAdmin?: () => void;
 }
 
-type CategoryFilter = 'all' | 'boost' | 'pro' | 'business';
+type CategoryFilter = 'all' | 'boost' | 'starter' | 'pro' | 'business';
 
 export const DigitalStoreSection: React.FC<DigitalStoreSectionProps> = ({
   lang,
@@ -34,6 +34,7 @@ export const DigitalStoreSection: React.FC<DigitalStoreSectionProps> = ({
   const categories: { id: CategoryFilter; label: string }[] = [
     { id: 'all', label: isAr ? 'جميع الباقات' : 'Tous les packs' },
     { id: 'boost', label: 'Pack Boost' },
+    { id: 'starter', label: 'Pack Starter' },
     { id: 'pro', label: 'Pack Pro' },
     { id: 'business', label: 'Pack Business' },
   ];
@@ -111,7 +112,7 @@ export const DigitalStoreSection: React.FC<DigitalStoreSectionProps> = ({
         </div>
 
         {/* Pack Cards Grid */}
-        <div className="grid gap-7 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product) => {
             const isAdded = addedId === product.id;
             const isFeatured = product.id === 'pack-pro';
