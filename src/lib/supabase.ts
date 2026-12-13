@@ -48,7 +48,7 @@ export function getSupabaseClient(): SupabaseClient | null {
 
 interface SupabaseProductRow {
   id: string;
-  category: 'apps' | 'packs' | 'automation';
+  category: 'boost' | 'pro' | 'business';
   name_ar: string;
   name_fr: string;
   tagline_ar: string;
@@ -97,7 +97,7 @@ export async function fetchDynamicProducts(): Promise<{
       const formattedDh = `${priceNum.toLocaleString('en-US').replace(/,/g, ' ')} DH`;
       return {
         id: row.id,
-        category: row.category || 'apps',
+        category: row.category || 'boost',
         name: { ar: row.name_ar, fr: row.name_fr },
         tagline: { ar: row.tagline_ar, fr: row.tagline_fr },
         description: { ar: row.description_ar, fr: row.description_fr },
@@ -117,7 +117,7 @@ export async function fetchDynamicProducts(): Promise<{
           fr: Array.isArray(row.features_fr) ? row.features_fr : [],
         },
         techStack: Array.isArray(row.tech_stack) ? row.tech_stack : [],
-        image: row.image || '/images/product-app.png',
+        image: row.image || '/images/pack-boost.jpg',
         deliveryTime: {
           ar: row.delivery_ar || 'تسليم فوري',
           fr: row.delivery_fr || 'Livraison rapide',
@@ -237,7 +237,7 @@ export async function testSupabaseConnection(urlOverride?: string): Promise<{
 export const SUPABASE_SQL_SCHEMA = `-- جدول المنتجات والأسعار فقط (Supabase • Region: eu-west-1)
 CREATE TABLE IF NOT EXISTS digital_products (
   id text PRIMARY KEY,
-  category text NOT NULL DEFAULT 'apps',
+  category text NOT NULL DEFAULT 'boost',
   name_ar text NOT NULL,
   name_fr text NOT NULL,
   tagline_ar text NOT NULL,
